@@ -516,8 +516,6 @@ server <- function(input, output, session) {
   # ----------------------------------------------------------------------------
   # 4. Interactive Plot Engine (ggplot & Plotly)
   # ----------------------------------------------------------------------------
-  # server.R (Updated base_ggplot block)
-  
   base_ggplot <- reactive({
     req(rv$de_results, input$selected_comparison)
     df <- rv$de_results[[input$selected_comparison]]
@@ -680,8 +678,6 @@ server <- function(input, output, session) {
       )
   })
   
-  # server.R (Updated final_ggplot_object with Dual Labeling Support)
-  
   final_ggplot_object <- reactive({
     lbl_size    <- input$label_size
     max_ovrlaps <- input$max_overlaps
@@ -772,8 +768,6 @@ server <- function(input, output, session) {
   })
   
   # Dynamic UI Renderer for Custom Sets
-  # server.R (Updated output$custom_protein_sets_ui with input persistence)
-  
   output$custom_protein_sets_ui <- renderUI({
     n <- rv$num_custom_sets
     if (n == 0) return(tags$em("No custom protein sets active. Click '+ Add Protein Set' to create one."))
@@ -1313,7 +1307,7 @@ server <- function(input, output, session) {
     pathway_de_ggplot()
   })
   
-  # Download Handler for the new plot
+  # Download Handler for the pathway DE plot
   output$download_gsea_de_plot_png <- downloadHandler(
     filename = function() { paste0("Pathway_DE_", input$gsea_selected_pathway, ".png") },
     content = function(file) {
@@ -1327,8 +1321,6 @@ server <- function(input, output, session) {
   output$audit_preview <- renderText({
     toJSON(rv$audit_log, pretty = TRUE)
   })
-  
-  # server.R (Updated download_excel handler)
   
   # Excel Workbook Download Handler
   output$download_excel <- downloadHandler(
@@ -1806,7 +1798,6 @@ for (comp_name in names(de_results)) {{
       Regulation = factor(Regulation, levels = c("Upregulated", "Downregulated", "Dropout (1-Condition)", "Not Significant"))
     )
   
-  # === INSERT STEP 2 HERE ===
   rename_map <- c(
     "ExpQuant"  = paste0("Log2_", exp_name, "_Mean"),
     "RefQuant"  = paste0("Log2_", ref_name, "_Mean"),
@@ -1839,7 +1830,6 @@ for (comp_name in names(de_results)) {{
   }}
   ggsave(paste0("{export_pfx}_", comp_name, "_volcano.png"), plot = p_volcano, width = 8, height = 6, dpi = 300)
   
-  # MA
   # MA
   finite_fc <- df$logFC[is.finite(df$logFC)]
   y_cap <- if (length(finite_fc) > 0) max(abs(finite_fc), na.rm = TRUE) + 2 else 6

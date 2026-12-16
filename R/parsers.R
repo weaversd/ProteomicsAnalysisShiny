@@ -46,9 +46,6 @@ parse_spectronaut <- function(path) {
   list(data = df_proc, geneDict = geneDict)
 }
 
-
-# R/parsers.R (Snippet for parse_msfragger)
-
 parse_msfragger <- function(path) {
   df <- read.delim(path, sep = "\t", check.names = FALSE, stringsAsFactors = FALSE)
   
@@ -332,7 +329,7 @@ parse_diann <- function(path) {
   list(data = df_proc, geneDict = geneDict)
 }
 
-# R/parsers.R (PEAKS Parser)
+# Parser for PEAKS protein output (CSV)
 
 parse_peaks <- function(path) {
   # PEAKS outputs are typically comma-separated CSV files
