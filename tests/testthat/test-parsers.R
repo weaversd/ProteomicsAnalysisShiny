@@ -54,8 +54,6 @@ test_that("parse_generic handles long-format tables and missing gene fallbacks",
   unlink(tmp_file)
 })
 
-# tests/testthat/test-parsers.R (Snippet around line 71)
-
 test_that("parse_msfragger excludes MaxLFQ columns when raw Intensity is present", {
   fragger_mock <- data.frame(
     Protein.ID = c("P1", "P2"),

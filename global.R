@@ -253,5 +253,3 @@ get_app_version <- function() {
 }
 
 APP_VERSION <- get_app_version()
-
-#testthat::test_dir("tests/testthat")
